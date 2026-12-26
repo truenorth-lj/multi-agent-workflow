@@ -8,6 +8,32 @@ When one agent directs several others, they tend to message it all the time. Eve
 
 ![Without a board, worker messages overwhelm the controller. With a board, it stays calm.](docs/images/compare.en.svg)
 
+## Why not just use native subagents?
+
+For short jobs, you should. If you need one answer within minutes, a native subagent is simpler and better.
+
+This plugin does not replace them either. On Claude Code and Codex the workers **are** native subagents. What it replaces is how they report. With several of them working for a long time, relying on native reporting alone causes these problems:
+
+| Problem | Native subagents alone | With the board |
+| --- | --- | --- |
+| **Results pile up in the controller** | Each result returns to the main conversation. [Claude Code's docs](https://code.claude.com/docs/en/sub-agents) warn that many detailed results can use a lot of context | A short row: state, link, question. Details stay in a file until needed |
+| **Questions have no fixed place** | A worker guesses, stops early, or sends a message that competes with everything else | `blocked` with the question. It stays until answered, and the worker waits for the reply |
+| **Silence looks like progress** | We found no due time for subagents in either platform's docs. A stuck worker is easy to miss | Every task has a due time and shows up as overdue |
+| **The plan lives in one conversation** | Who does what, and what was decided, is in the controller's context. Compaction or a new session can lose it | It is on disk. A new controller can take over the board |
+| **Two workers on one task** | If you replace a worker you thought was dead, both may report | One owner. Once a worker that has reported is replaced, its reports are refused |
+| **Every platform differs** | Different tools, limits and messages | The same board and rules everywhere |
+
+**What it does not fix**
+
+- Workers that edit the same files still conflict. Give each its own worktree; the skill tells the controller to.
+- Workers that are native subagents still belong to their session. If it ends, the board remembers the tasks, but new workers must be started.
+- On Claude Code, a subagent that ends still wakes the controller once. The skill keeps that message to one line.
+- It does not save tokens by itself. More agents cost more.
+
+**Claude Code agent teams** are the closest native feature: they have a shared task list and messages between agents. They are [experimental and off by default](https://code.claude.com/docs/en/agent-teams), and work only in Claude Code. If they fit your work, use them. This plugin adds due times, reports that stay until handled, takeover by a new session, and the same method in Codex.
+
+Based on the official docs as of December 2026. These features change quickly; please open an issue if something is out of date.
+
 ## Workflow
 
 ![Five steps: you set the goal, the controller splits it, workers build, the board calls when needed, the controller checks and reports](docs/images/steps.en.svg)
