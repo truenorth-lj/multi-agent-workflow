@@ -1,0 +1,20 @@
+{
+  "name": "multi-agent-workflow",
+  "interface": {
+    "displayName": "Multi-agent workflow"
+  },
+  "plugins": [
+    {
+      "name": "multi-agent-workflow",
+      "source": {
+        "source": "local",
+        "path": "./plugins/multi-agent-workflow"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}
