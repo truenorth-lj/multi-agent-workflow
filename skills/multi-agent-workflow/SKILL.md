@@ -1,7 +1,6 @@
 ---
 name: multi-agent-workflow
 description: Act as the controller that splits one goal across several coding agents working in parallel, coordinates them through a shared task board instead of messages, then checks and integrates their work. Use when the user asks for several agents, a controller, a task board, or to take over an existing board. Do not use for work one agent can finish, for quick lookups or single reviews, or when you are a worker that was given one task.
-license: MIT
 metadata: {"openclaw":{"homepage":"https://github.com/truenorth-lj/multi-agent-workflow","os":["darwin","linux"],"requires":{"bins":["python3"]}}}
 ---
 
