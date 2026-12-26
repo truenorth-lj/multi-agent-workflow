@@ -8,6 +8,26 @@ When one agent directs several others, they tend to message it all the time. Eve
 
 ![Without a board, worker messages overwhelm the controller. With a board, it stays calm.](docs/images/compare.en.svg)
 
+## Why we built this
+
+We ran a real software project this way for about nine days in December 2026: one controller, many long-running agents, and a habit of messaging each other. Then we went through the session logs.
+
+| What we counted | Result |
+| --- | --- |
+| Messages that landed in agent sessions | 11,199, not counting each worker's first brief |
+| Sent by one agent to another | 3,495, about 31% |
+| Typed by the human | 963, about 9% |
+| Agent-to-agent messages that needed attention right away | 50–56% of a sample of 240 |
+| Could have waited, or need not have been sent | 44–50% of the same sample |
+| Estimated cost of the turns that agent messages started | about 26% of the total |
+| Times a session filled up and had to be compacted | 305 |
+
+The text of a message is short. The expensive part is what it sets off: the agent stops, reads its whole context again, decides, and often answers, which interrupts someone else.
+
+So we stopped sending "still working" and "got it". State goes on a board, and only a question, a result or a missed deadline wakes the controller.
+
+These are numbers from **before** the board, from one project. Cost is estimated from token counts and relative prices, and some of those turns did useful work, so 26% is not what you would save. We do not have a fair after comparison yet, and will add it here when we do.
+
 ## Why not just use native subagents?
 
 For short jobs, you should. If you need one answer within minutes, a native subagent is simpler and better.
@@ -58,7 +78,31 @@ codex plugin marketplace add truenorth-lj/multi-agent-workflow
 codex plugin add multi-agent-workflow@multi-agent-workflow
 ```
 
-**Other agents that read `SKILL.md`**: copy `plugins/multi-agent-workflow/skills/multi-agent-workflow` into the agent's skills folder.
+**OpenClaw**
+
+```sh
+clawhub install multi-agent-workflow-board
+```
+
+**Hermes Agent**
+
+```sh
+hermes skills install truenorth-lj/multi-agent-workflow/skills/multi-agent-workflow
+```
+
+**Gemini CLI**
+
+```sh
+gemini extensions install https://github.com/truenorth-lj/multi-agent-workflow
+```
+
+**Cursor and other agents that read `SKILL.md`**
+
+```sh
+npx skills add truenorth-lj/multi-agent-workflow
+```
+
+Or copy `skills/multi-agent-workflow` into the agent's skills folder.
 
 ## Use
 
@@ -112,7 +156,7 @@ You hear from the controller when everything is done, or when a decision is real
 - **One owner per task.** The first worker to claim a task owns it. A replaced worker that had reported can no longer write to it.
 - **Waiting is free.** A small script checks the board, not a model.
 
-Data is plain JSON in `~/.multi-agent-workflow/`, or wherever `BOARD_ROOT` points. The full command list is in the [board reference](plugins/multi-agent-workflow/skills/multi-agent-workflow/references/board.md).
+Data is plain JSON in `~/.multi-agent-workflow/`, or wherever `BOARD_ROOT` points. The full command list is in the [board reference](skills/multi-agent-workflow/references/board.md).
 
 ## Platforms
 
@@ -121,6 +165,8 @@ Data is plain JSON in `~/.multi-agent-workflow/`, or wherever `BOARD_ROOT` point
 | Claude Code | background subagents, or `claude --bg` | automatically, when the check ends | full run tested with subagents; `claude --bg` not tested |
 | Codex | built-in subagents | not woken; it stays in its turn and waits | full run tested with `codex exec` |
 | T3 Code | separate threads | automatically | the original version is in daily use; this packaged version is not tested there |
+| OpenClaw | `sessions_spawn` | by an event, when the check ends | written from its docs; no full run yet |
+| Hermes Agent | `delegate_task` | by a notification, when the check ends | written from its docs; no full run yet |
 | Others | whatever the platform has | depends | not tested |
 
 "Full run" means a small two-worker project: a worker asked a question, the controller answered on the board, both pieces were checked, merged and closed. Tested with Claude Code 2.1.358 and Codex CLI 0.180.0 on macOS.

@@ -7,7 +7,7 @@
   "plugins": [
     {
       "name": "multi-agent-workflow",
-      "source": "./plugins/multi-agent-workflow",
+      "source": "./",
       "description": "Run many coding agents without them interrupting each other: a controller skill plus a shared task board."
     }
   ]

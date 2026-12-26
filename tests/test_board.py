@@ -11,7 +11,7 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]
-                       / "plugins/multi-agent-workflow/skills/multi-agent-workflow/scripts"))
+                       / "skills/multi-agent-workflow/scripts"))
 import board  # noqa: E402
 
 SCRIPT = Path(board.__file__).resolve()

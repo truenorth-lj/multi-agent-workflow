@@ -8,6 +8,26 @@
 
 ![沒有 board 時，主控被訊息淹沒；有 board 時，主控很從容](docs/images/compare.zh-TW.svg)
 
+## 為什麼做這個
+
+2026 年 12 月，我們用這種方式做了一個真實的軟體專案，約九天：一個主控、很多個長時間工作的 agent，習慣到處互傳訊息（steer）。後來我們回頭整理 session 紀錄：
+
+| 統計項目 | 結果 |
+| --- | --- |
+| agent session 收到的訊息 | 11,199 則，不含每個小代理的第一份派工 |
+| 其中 agent 傳給 agent | 3,495 則，約 31% |
+| 其中真人輸入 | 963 則，約 9% |
+| agent 互傳的訊息，真的需要立刻處理 | 抽樣 240 則，占 50–56% |
+| 可以等，或根本不必發 | 同一份抽樣，占 44–50% |
+| agent 訊息引發的回合，估計占總成本 | 約 26% |
+| session 塞滿而必須壓縮 | 305 次 |
+
+訊息本身很短，貴的是它引發的事：agent 停下手上的工作、重讀整份 context、判斷，然後常常再回一則，又打斷另一個 agent。
+
+所以我們不再傳「還在做」和「收到」。狀態寫在 board 上，只有提問、成果或逾期才叫醒主控。
+
+這些是**使用 board 之前**的數字，只來自一個專案。成本是用 token 數和相對價格估算的，而且那些回合有一部分是有用的工作，所以 26% 不等於能省下的量。我們還沒有公平的前後比較，有了會補在這裡。
+
 ## 為什麼不直接用原生 subagent？
 
 小工作就該直接用。幾分鐘就有答案的事，原生 subagent 更簡單也更好。
@@ -58,7 +78,31 @@ codex plugin marketplace add truenorth-lj/multi-agent-workflow
 codex plugin add multi-agent-workflow@multi-agent-workflow
 ```
 
-**其他會讀 `SKILL.md` 的 agent**：把 `plugins/multi-agent-workflow/skills/multi-agent-workflow` 複製到它的 skills 資料夾。
+**OpenClaw**
+
+```sh
+clawhub install multi-agent-workflow-board
+```
+
+**Hermes Agent**
+
+```sh
+hermes skills install truenorth-lj/multi-agent-workflow/skills/multi-agent-workflow
+```
+
+**Gemini CLI**
+
+```sh
+gemini extensions install https://github.com/truenorth-lj/multi-agent-workflow
+```
+
+**Cursor 和其他會讀 `SKILL.md` 的 agent**
+
+```sh
+npx skills add truenorth-lj/multi-agent-workflow
+```
+
+也可以直接把 `skills/multi-agent-workflow` 複製到它的 skills 資料夾。
 
 ## 使用
 
@@ -121,6 +165,8 @@ codex plugin add multi-agent-workflow@multi-agent-workflow
 | Claude Code | 背景子代理，或 `claude --bg` | 檢查結束時自動叫醒 | 用子代理完整跑過；`claude --bg` 未測 |
 | Codex | 內建子代理 | 不會被叫醒，留在同一回合等待 | 用 `codex exec` 完整跑過 |
 | T3 Code | 獨立 thread | 自動叫醒 | 原始版本日常使用中；這個打包版未在上面測過 |
+| OpenClaw | `sessions_spawn` | 檢查結束時由事件叫醒 | 依官方文件撰寫，還沒完整跑過 |
+| Hermes Agent | `delegate_task` | 檢查結束時由通知叫醒 | 依官方文件撰寫，還沒完整跑過 |
 | 其他 | 看平台提供什麼 | 看平台 | 未測 |
 
 「完整跑過」是指一個兩名小代理的小專案：小代理提問、主控在 board 回覆，兩項都驗收、合併、關閉。測試環境為 macOS、Claude Code 2.1.358 與 Codex CLI 0.180.0。

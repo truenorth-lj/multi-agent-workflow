@@ -1,6 +1,6 @@
 # Board 說明
 
-[English](../plugins/multi-agent-workflow/skills/multi-agent-workflow/references/board.md)
+[English](../skills/multi-agent-workflow/references/board.md)
 
 這份給人看。agent 讀的是英文版，內容相同；兩份不一致時以英文版為準。
 

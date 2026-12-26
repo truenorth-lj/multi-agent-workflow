@@ -1,6 +1,6 @@
 {
   "name": "multi-agent-workflow",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Run many coding agents without them interrupting each other: a controller skill plus a shared task board.",
   "author": {
     "name": "truenorth-lj"
@@ -14,10 +14,6 @@
     "task-board",
     "subagents"
   ],
-  "skills": "./skills/",
-  "interface": {
-    "displayName": "Multi-agent workflow",
-    "shortDescription": "Run many agents without interruptions",
-    "category": "Productivity"
-  }
+  "displayName": "Multi-agent workflow",
+  "logo": ".claude-plugin/icon.png"
 }

@@ -1,0 +1,26 @@
+{
+  "name": "multi-agent-workflow",
+  "version": "0.2.0",
+  "description": "Run many coding agents without them interrupting each other: a controller skill plus a shared task board.",
+  "author": {
+    "name": "truenorth-lj"
+  },
+  "homepage": "https://github.com/truenorth-lj/multi-agent-workflow",
+  "repository": "https://github.com/truenorth-lj/multi-agent-workflow",
+  "license": "MIT",
+  "keywords": [
+    "multi-agent",
+    "orchestration",
+    "task-board",
+    "subagents"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Multi-agent workflow",
+    "shortDescription": "Calm teamwork for many agents",
+    "category": "Productivity",
+    "longDescription": "Split one goal across several agents working in parallel. Workers record their state, questions and results on a shared task board on your computer, so the controller only stops when something needs a decision or a check. Every task has a due time and one owner, and reports stay until they are handled. One skill and one Python file: no server, no account, no packages.",
+    "developerName": "truenorth-lj",
+    "websiteURL": "https://github.com/truenorth-lj/multi-agent-workflow"
+  }
+}

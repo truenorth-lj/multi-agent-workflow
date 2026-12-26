@@ -1,0 +1,5 @@
+{
+  "name": "multi-agent-workflow",
+  "version": "0.2.0",
+  "description": "Run many coding agents without them interrupting each other: a controller skill plus a shared task board."
+}
