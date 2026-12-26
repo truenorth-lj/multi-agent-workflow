@@ -156,9 +156,9 @@ def steps(t):
 
 def example(t):
     """The text is real output of `board.py list`, with the revision and due time left out."""
-    rows = [("! ready", "csv", "Export to CSV", MINT, [("pr", "https://github.com/you/app/pull/12"), ("owner", "worker-csv")]),
-            ("! blocked", "pdf", "Export to PDF", SUN, [("need", "A4 or Letter by default?"), ("owner", "worker-pdf")]),
-            ("-", "docs", "Explain both formats", SKY, [("owner", "worker-docs")])]
+    rows = [("! ready", "csv", t["csv"], MINT, [("pr", "https://github.com/you/app/pull/12"), ("owner", "worker-csv")]),
+            ("! blocked", "pdf", t["pdf"], SUN, [("need", t["need"]), ("owner", "worker-pdf")]),
+            ("-", "docs", t["docs"], SKY, [("owner", "worker-docs")])]
     out = box(24, 24, 780, 372, 20, "#282a42", "none")
     out += "".join(f'<circle cx="{52 + i * 24}" cy="50" r="7" fill="{c}"/>' for i, c in enumerate((CORAL, SUN, MINT)))
     mono = {"anchor": "start", "font": MONO, "extra": 'xml:space="preserve"'}
@@ -196,6 +196,7 @@ WORDS = {
                   ("It checks", "answers, merges,\nreports to you")],
         "loop": "repeat until every task is closed",
         "steps_alt": "Five steps: you set the goal, the controller splits it, workers build, the board calls when needed, the controller checks and reports",
+        "csv": "Export to CSV", "pdf": "Export to PDF", "docs": "Explain both formats", "need": "A4 or Letter by default?",
         "ex_ready": "Finished:\ncheck it", "ex_blocked": "Has a question:\nanswer it", "ex_working": "Busy: leave it alone",
         "example_alt": "Example board: the CSV task is ready to check, the PDF task asks a question, the docs task is in progress",
     },
@@ -212,6 +213,7 @@ WORDS = {
                   ("board 通知", "有問題、有成果，\n或是逾期了"), ("主控驗收", "回答、合併，\n再向你回報")],
         "loop": "重複到每項任務都關閉",
         "steps_alt": "五個步驟：你說目標、主控拆任務、小代理動手、board 通知、主控驗收",
+        "csv": "匯出 CSV", "pdf": "匯出 PDF", "docs": "說明兩種格式", "need": "預設用 A4 還是 Letter？",
         "ex_ready": "做完了：\n去驗收", "ex_blocked": "有問題：\n回答它", "ex_working": "進行中：不用管",
         "example_alt": "board 範例：CSV 任務可以驗收，PDF 任務有問題要問，說明文件還在進行",
     },

@@ -86,7 +86,7 @@ codex plugin add multi-agent-workflow@multi-agent-workflow
 - **一個任務只有一個負責人**：先認領的就是負責人。被換掉的小代理如果回報過，就不能再寫入。
 - **等待不花 token**：檢查 board 的是小程式，不是模型。
 
-資料是一般的 JSON 檔，放在 `~/.multi-agent-workflow/`，可用 `BOARD_ROOT` 改位置。完整指令見 [board 說明](plugins/multi-agent-workflow/skills/multi-agent-workflow/references/board.md)（英文）。
+資料是一般的 JSON 檔，放在 `~/.multi-agent-workflow/`，可用 `BOARD_ROOT` 改位置。完整指令見 [board 說明](docs/board.zh-TW.md)。
 
 ## 支援平台
 
