@@ -80,7 +80,9 @@ codex plugin add multi-agent-workflow@multi-agent-workflow
 
 **OpenClaw**
 
-下載這個 repo，把 `skills/multi-agent-workflow` 複製到 OpenClaw workspace 的 `skills` 資料夾。
+```sh
+clawhub install multi-agent-workflow-board
+```
 
 **Hermes Agent**
 
