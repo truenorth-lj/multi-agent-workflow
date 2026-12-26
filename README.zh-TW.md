@@ -2,20 +2,15 @@
 
 [English](README.md)
 
-**同時開很多 coding agent，不會互相打斷。**
+![三個小機器人在任務板上貼便條，主控機器人悠閒喝咖啡](docs/images/banner.zh-TW.svg)
 
-一個 agent 帶好幾個 agent 時，它們會一直傳訊息給它。每則訊息都打斷工作，也占用它的 context。這個 plugin 改用共用的任務板（board）：小代理把狀態寫上去，有事需要處理時才叫醒主控。
+一個 agent 帶好幾個 agent 時，它們會一直傳訊息給它。每則訊息都打斷工作，也占用它的 context。這個 plugin 改用共用的任務板（board）：小代理把狀態寫上去，有事需要處理時主控才處理。
 
-```mermaid
-flowchart LR
-  U[你] -->|目標| M[主控 agent]
-  M -->|開任務、開小代理| W1[小代理 A]
-  M --> W2[小代理 B]
-  W1 -->|回報| B[(Board)]
-  W2 -->|回報| B
-  B -->|有待處理才叫醒| M
-  M -->|回覆、驗收| B
-```
+![沒有 board 時，主控被訊息淹沒；有 board 時，主控很從容](docs/images/compare.zh-TW.svg)
+
+## 工作流程
+
+![五個步驟：你說目標、主控拆任務、小代理動手、board 通知、主控驗收](docs/images/steps.zh-TW.svg)
 
 只有一份 skill 和一個 Python 檔。不需要伺服器、帳號或其他套件。
 
@@ -55,6 +50,27 @@ codex plugin add multi-agent-workflow@multi-agent-workflow
 跟你對話的 agent 會成為主控：拆任務、開小代理、回答問題、驗收，最後向你回報。如果一個 agent 就能做完，它應該直接告訴你，不走這套流程。
 
 想知道進度，說「給我看 board」就好。
+
+## 範例
+
+你要做 CSV 和 PDF 匯出，還有說明文件。主控開了三項任務和三個小代理。過一會兒，board 會像這樣（有刪減）：
+
+![board 範例：CSV 任務可以驗收，PDF 任務有問題要問，說明文件還在進行](docs/images/example.zh-TW.svg)
+
+主控一次處理完兩項：
+
+1. **csv** 做完了。主控自己跑一次檢查，你有授權的話就合併 PR，然後關閉任務。
+2. **pdf** 有問題。主控直接在 board 上回答，小代理讀到後繼續做：
+
+   ```console
+   $ board ack export pdf --rev 1 --reply "預設用 A4，使用者多半在歐洲。"
+   $ board wait-reply export pdf        # 由小代理執行
+   reply: 預設用 A4，使用者多半在歐洲。
+   ```
+
+3. **docs** 還在進行，不去打擾它。
+
+全部完成，或真的需要你決定時，主控才會找你。
 
 ## Board 怎麼運作
 

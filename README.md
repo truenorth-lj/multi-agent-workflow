@@ -2,20 +2,15 @@
 
 [繁體中文](README.zh-TW.md)
 
-**Run many coding agents without them interrupting each other.**
+![Three small robots pin notes on a task board while the controller robot calmly drinks coffee](docs/images/banner.en.svg)
 
-When one agent directs several others, they tend to message it all the time. Every message interrupts its work and fills its context. This plugin gives them a shared task board instead: workers write down where they are, and the controller is woken only when something needs it.
+When one agent directs several others, they tend to message it all the time. Every message interrupts its work and fills its context. This plugin gives them a shared task board instead: workers write down where they are, and the controller deals with them only when something needs it.
 
-```mermaid
-flowchart LR
-  U[You] -->|goal| M[Controller agent]
-  M -->|open task, start worker| W1[Worker A]
-  M --> W2[Worker B]
-  W1 -->|post| B[(Board)]
-  W2 -->|post| B
-  B -->|only when something is pending| M
-  M -->|reply, accept| B
-```
+![Without a board, worker messages overwhelm the controller. With a board, it stays calm.](docs/images/compare.en.svg)
+
+## Workflow
+
+![Five steps: you set the goal, the controller splits it, workers build, the board calls when needed, the controller checks and reports](docs/images/steps.en.svg)
 
 It is one skill and one Python file. No server, no account, no packages.
 
@@ -55,6 +50,27 @@ In Claude Code you can also type `/multi-agent-workflow:multi-agent-workflow` fo
 The agent you are talking to becomes the controller. It splits the goal, starts the workers, answers their questions, checks the results and reports back. If one agent can do the job, it should say so and skip all this.
 
 To see where things are, ask "show me the board".
+
+## Example
+
+You ask for CSV and PDF export plus docs. The controller opens three tasks and starts three workers. A little later the board looks like this (shortened):
+
+![Example board: the CSV task is ready to check, the PDF task asks a question, the docs task is in progress](docs/images/example.en.svg)
+
+The controller handles both items in one go:
+
+1. **csv** is ready. It runs the checks itself, merges the pull request if you allowed that, and closes the task.
+2. **pdf** has a question. It answers on the board, and the worker reads the answer and carries on:
+
+   ```console
+   $ board ack export pdf --rev 1 --reply "A4. Most of our users are in Europe."
+   $ board wait-reply export pdf        # run by the worker
+   reply: A4. Most of our users are in Europe.
+   ```
+
+3. **docs** is still in progress, so nobody disturbs it.
+
+You hear from the controller when everything is done, or when a decision is really yours.
 
 ## How the board works
 
